@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-mas-sra-adapter"
+version = "0.1.0"
+description = "SRA (StarRailAssistant) script adapter for AUTO-MAS"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "AUTO-MAS Team" }]
+keywords = ["auto-mas-plugin", "auto-mas-id:sra_adapter"]
+dependencies = ["auto-mas-core>=5.10.0b2,<6", "httpx>=0.28"]
+
+[project.urls]
+Changelog = "https://github.com/AUTO-MAS-Project/AUTO-MAS-SRA-Adapter/blob/dev/CHANGELOG.md"
+Documentation = "https://github.com/AUTO-MAS-Project/AUTO-MAS-SRA-Adapter/blob/dev/README.md"
+Homepage = "https://auto-mas.top"
+Repository = "https://github.com/AUTO-MAS-Project/AUTO-MAS-SRA-Adapter"
+Issues = "https://github.com/AUTO-MAS-Project/AUTO-MAS-SRA-Adapter/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sra_adapter = ["i18n/*.json"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = ["F403", "F405"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["sra_adapter"]
+known-third-party = ["app", "auto_mas_core"]
