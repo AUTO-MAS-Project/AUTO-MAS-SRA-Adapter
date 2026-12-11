@@ -116,6 +116,11 @@ class SRAUserConfig(UserEntry):
         """纯直控不使用 MAS 计划表，方案差异全部由 SRA 侧管理。"""
         return UiVisibility.HIDE
 
+    @ui_visibility("notify.if_send_six_star")
+    def _hide_six_star(self) -> UiVisibility:
+        """六星通知是宿主继承的公招喜报开关，SRA 侧没有对应事件，隐藏避免误导。"""
+        return UiVisibility.HIDE
+
 
 class SRAConfig(ScriptEntry):
     """SRA 托管配置。"""
